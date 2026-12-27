@@ -1,0 +1,22 @@
+# dev tooling
+node_modules/
+npm-debug.log*
+
+# test output
+test-results/
+playwright-report/
+shots/
+*.har
+
+# editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local only
+.env
+.env.*
+*.local

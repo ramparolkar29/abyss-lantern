@@ -1,0 +1,25 @@
+{
+  "name": "abyss-lantern",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The last spark of light in a drowning world — a dependency-free WebGL2 abyss climber where your lamp is your health, your vision and your bait.",
+  "license": "MIT",
+  "homepage": "https://ramparolkar29.github.io/abyss-lantern/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ramparolkar29/abyss-lantern.git"
+  },
+  "bugs": "https://github.com/ramparolkar29/abyss-lantern/issues",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node tests/smoke.mjs",
+    "serve": "python -m http.server 8080 --bind 127.0.0.1",
+    "shots": "node tests/shots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

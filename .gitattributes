@@ -1,0 +1,17 @@
+# normalise line endings in the repo; the .bat helpers must stay CRLF for cmd.exe
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# binaries
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.glb binary
+
+# diffs
+*.min.js -diff
+docs/assets/** -diff linguist-generated
