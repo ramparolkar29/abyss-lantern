@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img alt="CI" src="https://github.com/ramparolkar29/abyss-lantern/actions/workflows/ci.yml/badge.svg">
+  <a href="https://github.com/ramparolkar29/abyss-lantern/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ramparolkar29/abyss-lantern/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/ramparolkar29/abyss-lantern/releases/tag/v1.0.0"><img alt="release" src="https://img.shields.io/badge/release-v1.0.0-4fd8ff"></a>
   <img alt="license" src="https://img.shields.io/badge/license-MIT-4fd8ff">
   <img alt="runtime dependencies" src="https://img.shields.io/badge/runtime_deps-0-2ea44f">
@@ -42,6 +42,7 @@
 - [Known limits](#known-limits)
 - [Repository layout](#repository-layout)
 - [Contributing](#contributing)
+- [License](#license)
 
 ## Play it
 
@@ -87,8 +88,8 @@ Nothing shoots at you. The pressure comes from six systems reading the same fuel
 |---|---|---|
 | **The clock** | `2.55/s` idle drain, `14/s` at full flare | [`js/entities.js`](js/entities.js) `updPlayer` |
 | **Hunters** | ghoul (21 dmg, packs), viper (fast eel, 17), sifter (heavy disc, 27). Stalk → circle → lunge, and they flee a flare | [`js/entities.js`](js/entities.js) `PRED` |
-| **Your own light** | `hunger = 0.5 + heat*0.8 + (1 − fuel)*0.9` — flaring *and* a dying lamp both raise it | [`js/world.js`](js/world.js) `step` |
-| **Spawn pressure** | `difficulty = 0.6 + progress*1.2 + t/240` (≤ 2.3), up to `2 + difficulty*3*zoneDanger` hunters (≤ 9) | [`js/world.js`](js/world.js) `step` |
+| **Your own light** | `hunger = 0.5 + heat·0.8 + (1 − fuel/fuelMax)·0.9` — flaring *and* a dying lamp both raise it | [`js/world.js`](js/world.js) `ensure` |
+| **Spawn pressure** | `difficulty = clamp(0.6 + progress·1.2 + t/240, 0.6, 2.3)`, up to `clamp(2 + round(difficulty·3·zoneDanger), 2, 9)` hunters | [`js/world.js`](js/world.js) `ensure` |
 | **Terrain** | the canyon meanders and narrows to ~12 m; wall hits cost fuel; lateral currents reach 19 m/s² | [`js/world.js`](js/world.js) `halfAt` |
 | **Vents** | `+9.5` fuel/s and lift, past `ventHeat 1.7` it burns `12` fuel/s instead | [`js/entities.js`](js/entities.js) `updPlayer` |
 | **Static hazards** | jelly bells break your chain and jolt the camera, urchin fields stun and throw you, and a bite scatters the plankton you were about to eat | [`js/entities.js`](js/entities.js) |
@@ -99,7 +100,7 @@ busier the closer you get to winning — the last 110 m are the most crowded par
 ## Zones
 
 <p align="center">
-  <img src="docs/assets/gameplay-flare.jpg" alt="A full flare at 2 333 m: the beam blows out the canyon and every hunter within range turns" width="100%">
+  <img src="docs/assets/gameplay-flare.jpg" alt="Flaring at 2 333 m in the Midnight zone: the beam blows out the canyon wall and a hunter is caught inside the light" width="100%">
 </p>
 
 Four zones run floor to surface, each with its own water colour, creature density,

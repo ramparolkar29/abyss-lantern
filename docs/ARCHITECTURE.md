@@ -79,10 +79,16 @@ setup is what lets the tests render a synthetic frame.
 scene (Canvas 2D, emissive only)
   └─ texture upload (RGBA8 / UNSIGNED_BYTE — the only format a 2D canvas can give you)
       ├─ bright pass   threshold = 0.5 − flare·0.03 (game.js:453)
-      ├─ bloom level 1 separable Gaussian at 1.0 / 2.4 / 5.0 px taps
-      ├─ bloom level 2 half-res, 1.4 / 3.4 / 7.0 px taps, threshold × 0.72
+      ├─ bloom level 1 ½-res, separable Gaussian at 1.0 / 2.4 px taps (+5.0 when quality > 0.7)
+      ├─ bloom level 2 ¼-res, 1.4 px taps (+3.4 / 7.0 when quality > 0.7), threshold × 0.72
       └─ composite     ← the whole look lives in this fragment shader
 ```
+
+Both pyramid levels are float textures when `EXT_color_buffer_float` exists (`postfx.js:190`,
+feeding `hl = hdr ? 1 : 0` at `:280`) and RGBA8 when it does not — the bloom just clips a
+little harder on old mobile GPUs. The *scene* texture is always RGBA8, because a 2D canvas
+cannot be uploaded as anything else. The wide taps are gated on `quality > 0.7`, which is how
+the adaptive guard buys back frame time without rebuilding the chain.
 
 Composite stages, in shader order:
 
@@ -252,8 +258,10 @@ costs are paid:
   drains the lamp, it just throws you off a line you were holding.
 - `updSchool` — boids-lite shoal that `spook`s at `flare > 0.35`; scattering them is a tell
   that something bigger is moving behind them.
-- `makeVent`, `makeKelp`, `makeCurrent` — `currentAt(y)` pushes you horizontally at all times,
-  which is why a canyon corner can kill you without a single hunter on screen.
+- `makeVent`, `makeKelp`, `makeCurrent` — `currentAt(y)` sums the overlapping current bands and
+  clamps to ±2.4, and `entities.js:55` applies it as `vx += cur · 8 · dt`, so up to ~19 m/s² of
+  sideways push. It works at all times, which is why a canyon corner can kill you without a
+  single hunter on screen.
 
 ---
 
