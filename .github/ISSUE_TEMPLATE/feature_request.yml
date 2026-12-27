@@ -1,0 +1,51 @@
+name: Feature or feel request
+description: A new mechanic, creature, zone, or a change to how something plays
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This game has one resource and no levels. Proposals that keep that shape get the most
+        attention — anything that needs a second currency, a menu, or an asset file needs a
+        strong argument.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What feels flat or missing
+      description: The experience problem, not the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would add or change
+      description: One paragraph. Where it would be tuned, if you know.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - gameplay / fuel economy
+        - creatures / AI
+        - world generation
+        - rendering / post chain
+        - audio
+        - HUD / screens
+        - mobile
+        - tooling
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: Cost you expect
+      description: New per-frame work? New state in the spawner? Does it touch the composite shader?
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Constraints accepted
+      options:
+        - label: Stays dependency-free, no asset files, no build step
+        - label: Still playable from `file://` and on a phone

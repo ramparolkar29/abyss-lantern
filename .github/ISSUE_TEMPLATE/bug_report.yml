@@ -1,0 +1,64 @@
+name: Bug report
+description: Something renders wrong, feels wrong, or stops working
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The world is generated per run, so **where** you were matters as much as what happened.
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: Commit SHA, release tag, or "live site"
+      placeholder: v1.0.0 / live site
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Windows, macOS, Linux, Android, iOS, Other]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 131, Safari 18.2, Firefox 133
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What happened
+      description: Actual behaviour, then expected behaviour. One sentence each is fine.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps and where in the run
+      description: |
+        Include the depth and elapsed time if you remember them, and whether it was during a
+        flare, a vent ride, or a bite.
+      placeholder: |
+        1. Start a run, hold right toward the wall
+        2. Around 1 800 m, during a flare
+        3. Frame stalls for ~2 s
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: Any red text. Copy it as text, not a screenshot.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Reproduced on the latest `main` or the live site
+        - label: Reproduced in a second browser
+        - label: Also happens from `file://` (not just served)

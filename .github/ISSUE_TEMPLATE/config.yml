@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Play the game
+    url: https://ramparolkar29.github.io/abyss-lantern/
+    about: Live build on GitHub Pages — no install needed
+  - name: Architecture notes
+    url: https://github.com/ramparolkar29/abyss-lantern/blob/main/docs/ARCHITECTURE.md
+    about: How the modules, render pipeline and procedural systems fit together
+  - name: Security report
+    url: https://github.com/ramparolkar29/abyss-lantern/security/advisories/new
+    about: Private report, not a public issue
