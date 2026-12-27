@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABYSS LANTERN — the last spark</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A dependency-free WebGL abyss-climber: your lamp is your life, your light is your bait.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="screen" width="1280" height="720" aria-label="Abyss Lantern game screen"></canvas>
+
+  <!-- diegetic-ish HUD -->
+  <div id="hud" class="hidden">
+    <div id="lamp">
+      <div class="lamp-track"><div id="lamp-fill"></div><div id="lamp-ghost"></div></div>
+      <div class="lamp-meta">
+        <span class="lbl">LAMP</span>
+        <span id="lamp-state">STABLE</span>
+      </div>
+    </div>
+
+    <div id="depth-rail">
+      <div id="depth-zone">MIDNIGHT</div>
+      <div class="rail-line"></div>
+      <div id="depth-value"><span id="depth-num">2400</span><em>m</em></div>
+      <div id="depth-marker"></div>
+    </div>
+
+    <div id="ticker"><span id="ticker-text"></span></div>
+
+    <div id="combo"><span id="combo-num">0</span><em>x chain</em></div>
+
+    <button id="mute" type="button" title="Mute (M)">SOUND ON</button>
+    <button id="pausebtn" type="button" title="Pause">PAUSE</button>
+  </div>
+
+  <div id="zone-card" class="hidden">
+    <div id="zone-kicker">ENTERING</div>
+    <h2 id="zone-name">TWILIGHT ZONE</h2>
+    <p id="zone-note"></p>
+  </div>
+
+  <!-- screens -->
+  <section id="title" class="screen">
+    <div class="frame wide">
+      <div class="col">
+        <p class="eyebrow">DEPTH&nbsp;2400&nbsp;m &middot; SUNLIGHT LOST 41 YEARS AGO</p>
+        <h1 class="wordmark"><span>ABYSS</span><span class="thin">LANTERN</span></h1>
+        <p class="tag">You are the last spark. Climb.<br><b>The lamp keeps you alive — and it is the thing the dark hunts.</b></p>
+        <button id="start" class="cta" type="button">TAKE THE LAMP <span class="kbd">ENTER</span></button>
+        <p class="hint">Ride the vent plumes to recharge &middot; burn low and something answers your light</p>
+      </div>
+
+      <aside class="col">
+        <div class="keys">
+          <div class="k-kb"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>swim</span></div>
+          <div class="k-kb"><kbd>MOUSE</kbd><span>aim the beam</span></div>
+          <div class="k-kb"><kbd>HOLD</kbd><span class="left">CLICK</span><span>flare</span></div>
+          <div class="k-kb"><kbd>P</kbd><span>pause</span><kbd>R</kbd><span>restart</span></div>
+          <div class="k-touch"><kbd>DRAG</kbd><span>one finger steers and aims</span></div>
+          <div class="k-touch"><kbd>HOLD</kbd><span class="left">2 FINGERS</span><span>flare</span></div>
+          <div class="k-touch"><kbd>PAUSE</kbd><span>top-right button</span></div>
+        </div>
+        <div class="rules">
+          <h3>One resource</h3>
+          <p><b>Goal:</b> get from 2400&nbsp;m to 0&nbsp;m &mdash; the surface &mdash; before the lamp goes out. The number on the right is how deep you still are.</p>
+          <p>Lamp fuel is your health, your vision and your bait. Light harvests plankton. Light also calls hunters.</p>
+          <ul>
+            <li><b>Plankton</b> refills the lamp. Chain pickups, the yield compounds.</li>
+            <li><b>Vents</b> recharge hard and fast &mdash; linger and the rock cooks you.</li>
+            <li><b>Flare</b> scatters hunters and vacuums bloom, at brutal fuel cost.</li>
+            <li><b>Hunters</b> stalk the beam. Three species: fast eel, heavy sifter, pack ghoul.</li>
+          </ul>
+        </div>
+        <p class="record-line">DEEPEST CLIMB <b id="best-num">&mdash;</b> M</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="over" class="screen hidden">
+    <div class="frame card">
+      <p class="eyebrow" id="over-eyebrow">THE LAMP WENT OUT</p>
+      <h2 id="over-title">CONSUMED</h2>
+      <div class="stat-grid">
+        <div><b id="st-depth">0</b><span>metres climbed</span></div>
+        <div><b id="st-motes">0</b><span>plankton taken</span></div>
+        <div><b id="st-best">0</b><span>best chain</span></div>
+        <div><b id="st-score">0</b><span>score</span></div>
+      </div>
+      <p id="st-record" class="record hidden">NEW DEPTH RECORD CLIMBED</p>
+      <button id="again" class="cta" type="button">RELIGHT <span class="kbd">R</span></button>
+    </div>
+  </section>
+
+  <section id="pause" class="screen hidden">
+    <div class="frame card">
+      <h2>HELD IN THE DARK</h2>
+      <p class="tag">The current waits. Nothing here does.</p>
+      <button id="resume" class="cta" type="button">RESUME <span class="kbd">P</span></button>
+    </div>
+  </section>
+
+  <div id="vig"></div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/postfx.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/world.js"></script>
+<script src="js/render2d.js"></script>
+<script src="js/game.js"></script>
+<script>
+  try { AL.boot(); } catch (err) {
+    document.getElementById('title').innerHTML =
+      '<div class="frame"><h1 class="wordmark"><span>BOOT</span><span class="thin">FAILED</span></h1>' +
+      '<p class="tag">' + String(err && err.message || err) + '</p></div>';
+    throw err;
+  }
+</script>
+</body>
+</html>
