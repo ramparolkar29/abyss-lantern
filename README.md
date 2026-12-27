@@ -1,5 +1,7 @@
 # ABYSS LANTERN
 
+**Play it live:** <https://ramparolkar29.github.io/abyss-lantern/>
+
 A dependency-free HTML5 abyss-climber. You are the last spark of light in a drowning
 world: swim up 2400 m of procedurally generated canyon. Your lamp is your health,
 your vision and your bait — light harvests plankton, and light also calls hunters.
